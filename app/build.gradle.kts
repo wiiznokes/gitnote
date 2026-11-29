@@ -91,6 +91,9 @@ android {
     }
     buildTypes {
         release {
+            optimization {
+                enable = true // Enables code and resource optimizations.
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

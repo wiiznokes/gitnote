@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
@@ -126,9 +127,9 @@ fun GetStringDialog(
                     )
                 },
                 lineLimits = if (singleLine) {
-                    androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine
+                    TextFieldLineLimits.SingleLine
                 } else {
-                    androidx.compose.foundation.text.input.TextFieldLineLimits.MultiLine()
+                    TextFieldLineLimits.MultiLine()
                 },
                 keyboardOptions = keyboardOptions,
                 onKeyboardAction = {
