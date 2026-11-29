@@ -109,6 +109,7 @@ android {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("nightly")
             applicationIdSuffix = ".nightly"
+            proguardFiles("proguard-staging.pro")
         }
 
         create("nightly-bis") {
