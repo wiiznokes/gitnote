@@ -48,8 +48,8 @@ android {
         applicationId = "io.github.wiiznokes.gitnote"
         minSdk = 30
 
-        versionCode = 24
-        versionName = "26.11"
+        versionCode = 25
+        versionName = "26.11.1"
 
         buildConfigField(
             "String",
@@ -109,7 +109,6 @@ android {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("nightly")
             applicationIdSuffix = ".nightly"
-            proguardFiles("proguard-staging.pro")
         }
 
         create("nightly-bis") {
