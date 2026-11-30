@@ -22,3 +22,5 @@
 
 -keep class io.github.wiiznokes.gitnote.ui.model.Cred { *; }
 -keep class io.github.wiiznokes.gitnote.ui.model.Cred$* { *; }
+
+-dontobfuscate
