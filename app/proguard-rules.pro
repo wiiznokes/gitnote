@@ -24,3 +24,10 @@
 -keep class io.github.wiiznokes.gitnote.ui.model.Cred$* { *; }
 
 -dontobfuscate
+
+# https://github.com/wiiznokes/gitnote/issues/224#issuecomment-7290243812
+-keep class kotlinx.coroutines.flow.FlowKt__LimitKt {
+      *** *emitAbort*(...);
+}
+-keep class kotlinx.coroutines.CoroutineExceptionHandler
+-keep class kotlinx.coroutines.internal.MainDispatcherFactory
