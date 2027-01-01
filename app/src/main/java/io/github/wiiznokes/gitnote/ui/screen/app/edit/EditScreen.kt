@@ -294,25 +294,13 @@ fun GenericTextField(
     isReadOnlyModeActive: Boolean = false,
     textContent: TextFieldValue,
 ) {
-    TextField(
-        modifier = Modifier
-            .fillMaxSize()
-            .focusRequester(textFocusRequester),
+    NoteTextField(
         value = textContent,
         onValueChange = { vm.onValueChange(it) },
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.background,
-            unfocusedContainerColor = MaterialTheme.colorScheme.background,
-            focusedTextColor = MaterialTheme.colorScheme.onBackground,
-            unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        ),
+        focusRequester = textFocusRequester,
+        readOnly = isReadOnlyModeActive,
         keyboardActions = KeyboardActions(
             onDone = { vm.save(onSuccess = onFinished) }
         ),
-        readOnly = isReadOnlyModeActive
     )
-
-
 }
