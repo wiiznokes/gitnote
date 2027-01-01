@@ -2,6 +2,7 @@ package io.github.wiiznokes.gitnote
 
 import android.app.Application
 import android.util.Log
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
@@ -21,7 +22,9 @@ class MyApp : Application() {
         appModule = AppModuleImpl(this)
 
 
-        scope.launch {
+        // Must not run on the main thread: the UI reads the preferences with runBlocking,
+        // which would deadlock with a first read of the DataStore suspended on the main thread.
+        scope.launch(Dispatchers.IO) {
             appModule.appPreferences.preload()
         }
     }
